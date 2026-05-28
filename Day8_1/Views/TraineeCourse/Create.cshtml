@@ -1,0 +1,109 @@
+﻿@model Day8_1.Models.TraineeCourse
+
+@{
+    ViewData["Title"] = "Create";
+
+    var trainees = new SelectList(ViewBag.trainees, "Id", "Name");
+    var courses = new SelectList(ViewBag.courses, "Id", "Subject");
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <!-- Header -->
+                <div class="card-header bg-success text-white text-center py-3 rounded-top-4">
+                    <h3 class="mb-0">Add Trainee Course</h3>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-4">
+
+                    <form asp-action="Create">
+
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <!-- Trainee -->
+                        <div class="mb-3">
+
+                            <label asp-for="TraineeId" class="form-label fw-bold">Trainee</label>
+
+                            <select asp-for="TraineeId"
+                                    class="form-select"
+                                    asp-items="@trainees">
+
+                                <option value="">Select Trainee</option>
+
+                            </select>
+
+                            <span asp-validation-for="TraineeId" class="text-danger"></span>
+
+                        </div>
+
+                        <!-- Course -->
+                        <div class="mb-3">
+
+                            <label asp-for="CourseId" class="form-label fw-bold">Course</label>
+
+                            <select asp-for="CourseId"
+                                    class="form-select"
+                                    asp-items="@courses">
+
+                                <option value="">Select Course</option>
+
+                            </select>
+
+                            <span asp-validation-for="CourseId" class="text-danger"></span>
+
+                        </div>
+
+                        <!-- Grade -->
+                        <div class="mb-3">
+
+                            <label asp-for="grade" class="form-label fw-bold"></label>
+
+                            <input asp-for="grade" class="form-control" />
+
+                            <span asp-validation-for="grade" class="text-danger"></span>
+
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between mt-4">
+
+                            <a asp-action="Index"
+                                   class="btn btn-secondary">
+                                ← Back
+                            </a>
+
+                            <input type="submit"
+                                   value="Create"
+                                   class="btn btn-success" />
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+}

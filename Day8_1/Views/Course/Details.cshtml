@@ -1,0 +1,69 @@
+﻿@model Day8_1.Models.Course
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <!-- Header -->
+                <div class="card-header bg-success text-white text-center py-3 rounded-top-4">
+                    <h3 class="mb-0">Course Details</h3>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-4">
+
+                    <dl class="row">
+
+                        <dt class="col-sm-4 fw-bold text-black">
+                            @Html.DisplayNameFor(model => model.Subject)
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.Subject)
+                        </dd>
+
+                        <hr class="my-3" />
+
+                        <dt class="col-sm-4 fw-bold text-black">
+                            @Html.DisplayNameFor(model => model.grade)
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Html.DisplayFor(model => model.grade)
+                        </dd>
+
+                    </dl>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-between mt-4">
+
+                        <a asp-action="Index"
+                               class="btn btn-secondary ">
+                            ← Back
+                        </a>
+
+                        <a asp-action="Edit"
+                               asp-route-id="@Model?.Id"
+                               class="btn btn-success ">
+                            Edit
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

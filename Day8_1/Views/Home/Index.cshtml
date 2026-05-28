@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container mt-5 mb-5">
+
+    <!-- Hero Section -->
+    <div class="text-center bg-success bg-gradient text-white p-5 rounded-4 shadow-lg">
+
+        <h1 class="display-3 text-light fw-bold">Welcome to Training System</h1>
+
+        <p class="lead mt-3">
+            Manage trainees, courses, and tracks
+        </p>
+
+        <a asp-controller="Trainee"
+               asp-action="Index"
+               class="btn btn-light btn-lg mt-3 px-4">
+            View Trainees
+        </a>
+
+    </div>
+
+    <!-- Cards Section -->
+    <div class="row mt-5 g-4">
+
+        <!-- Trainees Card -->
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h3 class="text-success">Trainees</h3>
+
+                    <p class="text-muted mt-3">
+                        Add, edit, and manage trainee information easily.
+                    </p>
+
+                    <a asp-controller="Trainee"
+                           asp-action="Index"
+                           class="btn btn-success">
+                        Open
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Courses Card -->
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h3 class="text-success">Courses</h3>
+
+                    <p class="text-muted mt-3">
+                        View and manage available courses and grades.
+                    </p>
+
+                    <a asp-controller="Course"
+                           asp-action="Index"
+                           class="btn btn-success">
+                        Open
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Tracks Card -->
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h3 class="text-success">Tracks</h3>
+
+                    <p class="text-muted mt-3">
+                        Organize trainees into different learning tracks.
+                    </p>
+
+                    <a asp-controller="Track"
+                           asp-action="Index"
+                           class="btn btn-success">
+                        Open
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

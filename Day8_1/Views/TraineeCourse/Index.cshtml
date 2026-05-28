@@ -1,0 +1,95 @@
+﻿@model IEnumerable<Day8_1.Models.TraineeCourse>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="container mt-4 mb-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h1 class="text-black">Trainee Courses</h1>
+
+        <a asp-action="Create" class="btn btn-success">
+            Create New
+        </a>
+
+    </div>
+
+    <table class="table table-striped table-hover table-bordered shadow">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.grade)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Trainee)
+                </th>
+
+                <th>
+                    @Html.DisplayNameFor(model => model.Course)
+                </th>
+
+                <th class="text-center">
+                    Actions
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.grade)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Trainee.Name)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Course.Subject)
+                    </td>
+
+                    <td class="text-center">
+
+                        <a asp-action="Edit"
+                               asp-route-traineeId="@item.TraineeId"
+                               asp-route-courseId="@item.CourseId"
+                               class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-action="Details"
+                               asp-route-traineeId="@item.TraineeId"
+                               asp-route-courseId="@item.CourseId"
+                               class="btn btn-secondary btn-sm text-white">
+                            Details
+                        </a>
+
+                        <a asp-action="Delete"
+                               asp-route-traineeId="@item.TraineeId"
+                               asp-route-courseId="@item.CourseId"
+                               class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

@@ -1,0 +1,97 @@
+﻿@model Day8_1.Models.TraineeCourse
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <!-- Header -->
+                <div class="card-header bg-success text-white text-center py-3 rounded-top-4">
+                    <h3 class="mb-0">Edit Trainee Course</h3>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-4">
+
+                    <form asp-action="Edit">
+
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <input type="hidden" asp-for="TraineeId" />
+                        <input type="hidden" asp-for="CourseId" />
+
+                        <!-- Trainee -->
+                        <div class="mb-3">
+
+                            <label class="form-label fw-bold">Trainee</label>
+
+                            <input value="@Model.Trainee.Name"
+                                   class="form-control"
+                                   readonly />
+
+                        </div>
+
+                        <!-- Course -->
+                        <div class="mb-3">
+
+                            <label class="form-label fw-bold">Course</label>
+
+                            <input value="@Model.Course.Subject"
+                                   class="form-control"
+                                   readonly />
+
+                        </div>
+
+                        <!-- Grade -->
+                        <div class="mb-3">
+
+                            <label asp-for="grade" class="form-label fw-bold"></label>
+
+                            <input asp-for="grade" class="form-control" />
+
+                            <span asp-validation-for="grade" class="text-danger"></span>
+
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between mt-4">
+
+                            <a asp-action="Index"
+                                   class="btn btn-secondary">
+                                ← Back
+                            </a>
+
+                            <input type="submit"
+                                   value="Save"
+                                   class="btn btn-success" />
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+}

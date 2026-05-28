@@ -1,0 +1,12 @@
+[
+  {
+    "outputFileName": "wwwroot/min/myStylesBundle.css",
+    "inputFiles": [
+      "wwwroot/css/Style1.css",
+      "wwwroot/css/Style2.css"
+    ],
+    "minify": {
+      "enabled": true
+    }
+  }
+]

@@ -1,0 +1,35 @@
+﻿@model Trainee
+
+@{
+    var tracks = new SelectList(ViewBag.tracks, "Id", "Name");
+}
+<div class="form-group">
+    <label asp-for="Name" class="control-label fw-bold"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="gender" class="control-label fw-bold"></label>
+    <select asp-for="gender" class="form-control" asp-items="@Html.GetEnumSelectList<Gender>()"></select>
+    <span asp-validation-for="gender" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="Email" class="control-label fw-bold"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="Phone" class="control-label fw-bold"></label>
+    <input asp-for="Phone" class="form-control" />
+    <span asp-validation-for="Phone" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="Birthdate" class="control-label fw-bold"></label>
+    <input asp-for="Birthdate" class="form-control" />
+    <span asp-validation-for="Birthdate" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="TrackId" class="control-label fw-bold"> Track</label>
+    <select asp-for="TrackId" class="form-control" asp-items="@tracks"></select>
+    <span asp-validation-for="TrackId" class="text-danger"></span>
+</div>
